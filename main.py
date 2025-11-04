@@ -302,19 +302,21 @@ def create_stepped_profile_graph(df, x_axis_unit='hours'):
             y_pos = -0.02
             ax1.plot([start, start], [y_pos, y_pos - 0.01], color='black', linewidth=1, transform=ax1.get_xaxis_transform())
             ax1.annotate('', xy=(start, y_pos), xytext=(end, y_pos), xycoords=('data', 'axes fraction'), textcoords=('data', 'axes fraction'), arrowprops=arrow_style)
-            # 시간 단위에 따라 표시 형식 조정 (m, h 제거)
+            # 시간 단위에 따라 표시 형식 조정 (m, h 제거, 소수점 그대로 표시)
             if x_axis_unit == 'minutes':
-                # 분 단위로 표시 (60을 곱하지 않음)
-                if actual_duration < 1:
-                    time_str = f'{actual_duration:.1f}'
-                else:
+                # 분 단위로 표시 (60을 곱하지 않음, 소수점 그대로 표시)
+                if actual_duration % 1 == 0:
                     time_str = f'{int(actual_duration)}'
+                else:
+                    # 소수점이 있으면 그대로 표시 (최대 2자리까지)
+                    time_str = f'{actual_duration:.2f}'.rstrip('0').rstrip('.')
             else:
-                # 시간 단위로 표시 (h 제거)
-                if actual_duration < 1:
-                    time_str = f'{actual_duration:.1f}'
-                else:
+                # 시간 단위로 표시 (h 제거, 소수점 그대로 표시)
+                if actual_duration % 1 == 0:
                     time_str = f'{int(actual_duration)}'
+                else:
+                    # 소수점이 있으면 그대로 표시 (최대 2자리까지)
+                    time_str = f'{actual_duration:.2f}'.rstrip('0').rstrip('.')
             ax1.text((start + end) / 2, y_pos - 0.02, time_str, horizontalalignment='center', verticalalignment='top', transform=ax1.get_xaxis_transform(), fontsize=10)
     
     # Update graph title to reflect compression
